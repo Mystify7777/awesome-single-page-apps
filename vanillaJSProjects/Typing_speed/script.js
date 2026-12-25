@@ -76,6 +76,10 @@ function getCorrectCharacters(typed, original) {
   return correct;
 }
 
+// Keep the timed field for typing while allowing normal editing and IME input.
+inputEl.addEventListener("paste", event => event.preventDefault());
+inputEl.addEventListener("drop", event => event.preventDefault());
+
 inputEl.addEventListener("input", () => {
   const typed = inputEl.value.trim();
   if (typed === currentQuote || typed.length >= currentQuote.length) {
